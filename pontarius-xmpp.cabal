@@ -40,9 +40,7 @@ common stuff
                , binary               >=0.4.1
                , conduit              >=1.3 && < 1.4
                , containers           >=0.4.0.0
-               , crypto-api           >=0.9
-               , cryptohash           >=0.6.1
-               , cryptohash-cryptoapi >=0.1
+               , crypton              >=1.1
                , data-default         >=0.2
                , dns                  >=3.0
                , exceptions           >=0.6
@@ -54,7 +52,7 @@ common stuff
                , mtl                  >=2.0.0.0
                , network              >=2.3.1.0
                , profunctors          >= 4
-               , pureMD5              >=2.1.2.1
+               , ram
                , random               >=1.0.0.0
                , resourcet            >=0.3.0
                , split                >=0.1.2.3
@@ -157,6 +155,8 @@ Test-Suite tests
                , Tests.Parsers
                , Tests.Picklers
                , Tests.Stream
+               , Tests.Md5Digest
+               , Tests.SaslCrypto
   ghc-options: -O2 -fno-warn-orphans -fconstraint-solver-iterations=10
   default-language:    Haskell2010
 
@@ -189,7 +189,7 @@ Test-Suite runtests
                , xml-types
                , tasty
                , tasty-hunit
-               , tls
+               , tls >=1.3.9 && <2.4.2
   default-language:    Haskell2010
 
 benchmark benchmarks
